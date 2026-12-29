@@ -8,6 +8,8 @@ const examples=[
 {id:'demo3',name:'MossyMoon',topic:'Relationships',title:'After a difficult goodbye',body:'I’m trying to find my footing after a friendship ended.',time:'Example post'},
 {id:'demo4',name:'SoftCloud',topic:'Anxiety',title:'One day at a time',body:'I’ve been overthinking every little thing. Is anyone up for listening?',time:'Example post'}];
 const live=location.protocol==='http:'||location.protocol==='https:';
+const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+document.documentElement.classList.toggle('standalone',standalone);
 let token=sessionStorage.getItem('litsen-token')||'', name=sessionStorage.getItem('litsen-name')||'';
 let local;try{local=JSON.parse(localStorage.getItem('litsen-local'))}catch{}
 local=local||{posts:[],pins:[]};
@@ -137,7 +139,7 @@ async function receiveSignal(item){
 }
 let installPrompt=null;
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event; if(view==='install' && navigator.userActivation?.isActive) $('installApp').click()});
-window.addEventListener('appinstalled',()=>{installPrompt=null;toast('Litsen is installed')});
+window.addEventListener('appinstalled',()=>{installPrompt=null;location.replace('/')});
 $('installApp').onclick=safe(async()=>{
  if(!live){modal('Install Litsen','<p>Open the hosted Litsen address in Safari on iPhone or Chrome on Android to install it. This local file cannot be installed.</p>');return}
  if(installPrompt){let prompt=installPrompt;installPrompt=null;await prompt.prompt();await prompt.userChoice;return}
@@ -197,6 +199,7 @@ function renderReader(){
  $('copyReading').onclick=safe(async()=>{await navigator.clipboard.writeText(location.href);toast('Litsen reader link copied')});
 }
 function readRoute(){
+ if(standalone&&(location.pathname==='/install'||location.hash==='#install')){location.replace('/');return}
  if(location.pathname==='/install'||location.hash==='#install'){openInstall(false);return}
  let match=location.hash.match(/^#read\/(\d+)$/);
  if(match&&readingItems[Number(match[1])])openReader(Number(match[1]),false);

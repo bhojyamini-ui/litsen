@@ -1,7 +1,7 @@
-﻿const CACHE = 'litsen-shell-v8';
+const CACHE = 'litsen-shell-v9';
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache =>
-    cache.addAll(['/', '/app.js', '/manifest.webmanifest', '/sun.jpg', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'])
+    cache.addAll(['/', '/app.js', '/manifest.webmanifest', '/background.jpg', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'])
   ).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
@@ -12,7 +12,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== self.location.origin ||
-      !['/', '/app.js', '/manifest.webmanifest', '/sun.jpg', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'].includes(url.pathname)) return;
+      !['/', '/app.js', '/manifest.webmanifest', '/background.jpg', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'].includes(url.pathname)) return;
   event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
 });
 

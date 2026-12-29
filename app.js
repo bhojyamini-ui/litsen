@@ -209,8 +209,8 @@ function openInstall(changeUrl=true){
  render();window.scrollTo(0,0);
 }
 function renderInstall(){
- $('otherView').innerHTML='<section class="card" style="max-width:560px;margin:24px auto;min-height:0;gap:12px">'+
- '<img src="/icon-192.png" alt="Litsen icon" width="72" height="72" style="border-radius:18px">'+
+ $('otherView').innerHTML='<section class="card installCard">'+
+ '<img src="/icon-192.png" alt="Litsen icon" width="48" height="48" style="border-radius:12px">'+
  '<h2>Install Litsen</h2><p>Add Litsen to your home screen for quick access to the community.</p>'+
  '<button class="primary" id="installNow">Install app</button>'+
  '<div class="notice">On iPhone, open in Safari, tap Share, then Add to Home Screen. On Android, use Chrome’s Install app option.</div>'+

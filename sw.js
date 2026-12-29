@@ -1,4 +1,4 @@
-﻿const CACHE = 'litsen-shell-v4';
+﻿const CACHE = 'litsen-shell-v5';
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache =>
     cache.addAll(['/', '/app.js', '/manifest.webmanifest', '/sun.jpg', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'])
@@ -15,6 +15,7 @@ self.addEventListener('fetch', event => {
       !['/', '/app.js', '/manifest.webmanifest', '/sun.jpg', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'].includes(url.pathname)) return;
   event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
 });
+
 
 
 

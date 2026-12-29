@@ -72,6 +72,11 @@ body{background:#f5f4ec;color:#293b32}
 .hero .art{display:none}
 .hero:after{content:'';position:absolute;inset:0 0 0 auto;width:51%;background:url('/sun.jpg') 60% 48% / cover no-repeat;opacity:.62;mask-image:linear-gradient(to right,transparent,#000 28%);-webkit-mask-image:linear-gradient(to right,transparent,#000 28%);pointer-events:none}
 @media(max-width:580px){.hero:after{width:42%}.ambientBackdrop{background-position:58% center}}
+/* Frosted, light surfaces reveal a hint of the sunrise behind the text. */
+.ambientBackdrop:after{background:linear-gradient(180deg,rgba(255,248,235,.68),rgba(255,250,242,.74) 70%,rgba(251,247,239,.77))}
+.card,.action,.empty{background:rgba(255,253,246,.66);border-color:rgba(205,210,190,.75)}
+.card p,.modal p{color:#43584b}
+.modal{background:rgba(255,253,246,.94)}
 </style></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden">
 <symbol id="dawn" viewBox="0 0 24 24"><path d="M3 15h18M7 15a5 5 0 0 1 10 0M12 3v3M4 8l2 2m14-2-2 2M4 19q4-2 8 0t8 0"/></symbol><symbol id="leaf" viewBox="0 0 24 24"><path d="M20 3C10 3 4 7 4 14c0 4 3 6 7 6 7 0 10-8 9-17Z"/><path d="M3 22 15 10"/></symbol><symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H6V10"/><path d="M9 20v-7h6v7"/></symbol>

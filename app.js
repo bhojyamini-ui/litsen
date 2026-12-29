@@ -74,6 +74,7 @@ function render(){
 function navigate(v){view=v;$('crumb').textContent={home:'Community home',requests:'Buddy requests',chats:'Conversations',saved:'Pinned posts',reading:'Reading room'}[v];render();window.scrollTo(0,0)}
 document.querySelectorAll('.nav,.footnav').forEach(b=>b.onclick=()=>{history.replaceState(null,'',location.pathname+location.search);navigate(b.dataset.view)});
 function renderOther(){
+ if(view==='install'){renderInstall();return}
  if(view==='reader'){renderReader();return}
  if(view==='reading'){renderReading();return}
  let title={requests:'Buddy requests',chats:'Conversations',saved:'Pinned posts'}[view], content='';
@@ -196,9 +197,26 @@ function renderReader(){
  $('copyReading').onclick=safe(async()=>{await navigator.clipboard.writeText(location.href);toast('Litsen reader link copied')});
 }
 function readRoute(){
+ if(location.hash==='#install'){openInstall(false);return}
  let match=location.hash.match(/^#read\/(\d+)$/);
  if(match&&readingItems[Number(match[1])])openReader(Number(match[1]),false);
  else if(view==='reader')navigate('reading');
+ else if(view==='install')navigate('home');
+}
+function openInstall(changeUrl=true){
+ view='install';$('crumb').textContent='Install Litsen';
+ if(changeUrl)history.pushState(null,'','#install');
+ render();window.scrollTo(0,0);
+}
+function renderInstall(){
+ $('otherView').innerHTML='<section class="card" style="max-width:560px;margin:24px auto;min-height:0;gap:12px">'+
+ '<img src="/icon-192.png" alt="Litsen icon" width="72" height="72" style="border-radius:18px">'+
+ '<h2>Install Litsen</h2><p>Add Litsen to your home screen for quick access to the community.</p>'+
+ '<button class="primary" id="installNow">Install app</button>'+
+ '<div class="notice">On iPhone, open in Safari, tap Share, then Add to Home Screen. On Android, use Chrome’s Install app option.</div>'+
+ '<button class="pin" id="installBack">Visit community</button></section>';
+ $('installNow').onclick=()=> $('installApp').click();
+ $('installBack').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);navigate('home')};
 }
 window.addEventListener('popstate',readRoute);
 window.addEventListener('hashchange',readRoute);

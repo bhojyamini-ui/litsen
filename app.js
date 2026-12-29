@@ -167,7 +167,7 @@ function renderReading(){
  '<div class="filters" aria-label="Topics">'+options(['All',...topics.slice(0,4)],readingTopic,'data-rt')+'</div>'+
  '<div class="filters" aria-label="Format">'+options(['All','Articles','Books'],readingType,'data-rf')+options(['All sources','Speaking Tree','Osho World'],readingSource==='All'?'All sources':readingSource,'data-rs')+'</div>'+
  (list.length?'<div class="grid">'+list.map(r=>'<article class="card"><div class="cardtop"><div class="name">'+esc(r.source)+'</div><span class="topic">'+esc(r.type)+'</span></div><h3>'+esc(r.title)+'</h3><p>'+esc(r.note)+'</p><div class="cardfoot"><span class="small">'+esc(r.topic)+'</span><button class="pin" data-read="'+readingItems.indexOf(r)+'">Open reader</button></div></article>').join('')+'</div>':'<div class="empty">No resources match these filters.</div>')+
- '<div class="notice">Links open the publisher’s site. These spiritual perspectives are offered for reflection and do not replace professional care.</div>';
+ '<div class="notice">Reading notes and available PDFs open inside Litsen. Full articles are available from the publisher. These spiritual perspectives do not replace professional care.</div>';
  [['data-rt',v=>readingTopic=v],['data-rf',v=>readingType=v],['data-rs',v=>readingSource=v==='All sources'?'All':v]].forEach(([attr,set])=>{
   $('otherView').querySelectorAll('['+attr+']').forEach(b=>b.onclick=()=>{set(b.getAttribute(attr));renderReading()});
  });
@@ -182,10 +182,16 @@ function openReader(i,changeUrl=true){
 }
 function renderReader(){
  let r=readingItems[readerIndex];if(!r)return;
+ let reflections={
+  Loneliness:'Consider what kind of connection would feel meaningful today. You might write down one thing you wish someone would understand about your experience.',
+  Stress:'Notice which demands feel most pressing. Is there one small task you could pause, share or make easier today?',
+  Relationships:'Think about a conversation in which you felt heard. What helped you feel comfortable, and what could you ask for in your next conversation?',
+  Anxiety:'If it feels comfortable, name a few things you can see around you. Consider whether there is someone you trust whom you could talk to.'
+ };
  $('otherView').innerHTML='<div class="sectionHead"><div><h2>'+esc(r.title)+'</h2><div class="sub">'+esc(r.source)+' · '+esc(r.type)+'</div></div></div>'+
  '<div class="readerActions"><button class="pin" id="backReading">← Reading room</button><button class="pin" id="copyReading">Copy app link</button><a class="pin" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">Open publisher ↗</a></div>'+
- '<p class="small" style="margin-bottom:10px">The publisher supplies this content. If the reader is blank, use Open publisher.</p>'+
- '<iframe class="readerFrame" title="'+esc(r.title)+'" src="'+esc(r.url)+'" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+ (r.type==='Book PDF'?'<p class="small" style="margin-bottom:10px">Publisher-hosted PDF. If it does not load, use Open publisher.</p><iframe class="readerFrame" title="'+esc(r.title)+'" src="'+esc(r.url)+'" referrerpolicy="strict-origin-when-cross-origin"></iframe>':
+ '<article class="card" style="min-height:0"><div class="eyebrow">LITSEN READING NOTE</div><h3>About this reading</h3><p>'+esc(r.note)+'</p><h3>A reflection for you</h3><p>'+esc(reflections[r.topic])+'</p><p class="small">This reflection was written for Litsen. Use Open publisher to read the full original or view available book formats.</p></article>');
  $('backReading').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);navigate('reading')};
  $('copyReading').onclick=safe(async()=>{await navigator.clipboard.writeText(location.href);toast('Litsen reader link copied')});
 }

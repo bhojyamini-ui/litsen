@@ -51,7 +51,7 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
-        if urlparse(self.path).path not in ("/", "/Litsen.html"):
+        if urlparse(self.path).path not in ("/", "/Litsen.html", "/install"):
             self.send_error(404)
             return
         body = (ROOT / "Litsen.html").read_bytes()

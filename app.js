@@ -1,4 +1,4 @@
-﻿const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);
 const icon=id=>'<svg class="ico"><use href="#'+id+'"/></svg>';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const topics=['Loneliness','Stress','Relationships','Anxiety','Other'];
@@ -72,7 +72,7 @@ function render(){
  if(view!=='home')renderOther();bind();
 }
 function navigate(v){view=v;$('crumb').textContent={home:'Community home',requests:'Buddy requests',chats:'Conversations',saved:'Pinned posts',reading:'Reading room'}[v];render();window.scrollTo(0,0)}
-document.querySelectorAll('.nav,.footnav').forEach(b=>b.onclick=()=>{history.replaceState(null,'',location.pathname+location.search);navigate(b.dataset.view)});
+document.querySelectorAll('.nav,.footnav').forEach(b=>b.onclick=()=>{history.replaceState(null,'','/'+location.search);navigate(b.dataset.view)});
 function renderOther(){
  if(view==='install'){renderInstall();return}
  if(view==='reader'){renderReader();return}
@@ -136,7 +136,7 @@ async function receiveSignal(item){
  else if(s.type==='end'&&(callPeer===peer||pendingOffer?.peer===peer)){cleanup();close();toast('Call ended')}
 }
 let installPrompt=null;
-window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event});
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event; if(view==='install' && navigator.userActivation?.isActive) $('installApp').click()});
 window.addEventListener('appinstalled',()=>{installPrompt=null;toast('Litsen is installed')});
 $('installApp').onclick=safe(async()=>{
  if(!live){modal('Install Litsen','<p>Open the hosted Litsen address in Safari on iPhone or Chrome on Android to install it. This local file cannot be installed.</p>');return}
@@ -197,7 +197,7 @@ function renderReader(){
  $('copyReading').onclick=safe(async()=>{await navigator.clipboard.writeText(location.href);toast('Litsen reader link copied')});
 }
 function readRoute(){
- if(location.hash==='#install'){openInstall(false);return}
+ if(location.pathname==='/install'||location.hash==='#install'){openInstall(false);return}
  let match=location.hash.match(/^#read\/(\d+)$/);
  if(match&&readingItems[Number(match[1])])openReader(Number(match[1]),false);
  else if(view==='reader')navigate('reading');
@@ -205,7 +205,7 @@ function readRoute(){
 }
 function openInstall(changeUrl=true){
  view='install';$('crumb').textContent='Install Litsen';
- if(changeUrl)history.pushState(null,'','#install');
+ if(changeUrl)history.pushState(null,'','/install');
  render();window.scrollTo(0,0);
 }
 function renderInstall(){
@@ -214,9 +214,10 @@ function renderInstall(){
  '<h2>Install Litsen</h2><p>Add Litsen to your home screen for quick access to the community.</p>'+
  '<button class="primary" id="installNow">Install app</button>'+
  '<div class="notice">On iPhone, open in Safari, tap Share, then Add to Home Screen. On Android, use Chrome’s Install app option.</div>'+
- '<button class="pin" id="installBack">Visit community</button></section>';
+ '<button class="pin" id="shareInstall">Share install link</button><button class="pin" id="installBack">Visit community</button></section>';
  $('installNow').onclick=()=> $('installApp').click();
- $('installBack').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);navigate('home')};
+ $('shareInstall').onclick=safe(async()=>{let url=location.origin+'/install'; if(navigator.share){await navigator.share({title:'Install Litsen',url})}else{await navigator.clipboard.writeText(url);toast('Install link copied')}});
+ $('installBack').onclick=()=>{history.replaceState(null,'','/');navigate('home')};
 }
 window.addEventListener('popstate',readRoute);
 window.addEventListener('hashchange',readRoute);

@@ -1,4 +1,4 @@
-const CACHE = 'litsen-shell-v9';
+const CACHE = 'litsen-shell-v10';
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache =>
     cache.addAll(['/', '/app.js', '/manifest.webmanifest', '/background.jpg', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'])

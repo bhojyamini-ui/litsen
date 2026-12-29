@@ -212,15 +212,10 @@ function openInstall(changeUrl=true){
  render();window.scrollTo(0,0);
 }
 function renderInstall(){
- $('otherView').innerHTML='<section class="card installCard">'+
- '<img src="/icon-192.png" alt="Litsen icon" width="48" height="48" style="border-radius:12px">'+
- '<h2>Install Litsen</h2><p>Add Litsen to your home screen for quick access to the community.</p>'+
- '<button class="primary" id="installNow">Install app</button>'+
- '<div class="notice">On iPhone, open in Safari, tap Share, then Add to Home Screen. On Android, use Chrome’s Install app option.</div>'+
- '<button class="pin" id="shareInstall">Share install link</button><button class="pin" id="installBack">Visit community</button></section>';
+ $('otherView').innerHTML='<section class="installCard" aria-label="Install Litsen">'+
+ '<img src="/icon-192.png" alt="Litsen" width="112" height="112">'+
+ '<button class="primary" id="installNow">Install app</button></section>';
  $('installNow').onclick=()=> $('installApp').click();
- $('shareInstall').onclick=safe(async()=>{let url=location.origin+'/install'; if(navigator.share){await navigator.share({title:'Install Litsen',url})}else{await navigator.clipboard.writeText(url);toast('Install link copied')}});
- $('installBack').onclick=()=>{history.replaceState(null,'','/');navigate('home')};
 }
 window.addEventListener('popstate',readRoute);
 window.addEventListener('hashchange',readRoute);

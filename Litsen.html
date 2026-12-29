@@ -65,12 +65,12 @@ body{background:#f5f4ec;color:#293b32}
 @media(max-width:580px){.backdropArt{opacity:.16}}
 .mark{overflow:hidden}.mark img{display:block;width:100%;height:100%;object-fit:cover}
 /* The supplied forest photograph stays softly visible on every view. */
-.ambientBackdrop{background:#faf3e9 url('/background.jpg') center 46% / cover no-repeat}
+.ambientBackdrop{background:linear-gradient(145deg,#f3f9e9,#e5f2d5 65%,#edf7e3)}
 .ambientBackdrop .backdropArt{display:none}
 .ambientBackdrop:after{background:linear-gradient(180deg,rgba(255,248,235,.76),rgba(255,250,242,.84) 70%,rgba(251,247,239,.87))}
 .hero{background:#f5e4d1}
 .hero .art{display:none}
-.hero:after{content:'';position:absolute;inset:0 0 0 auto;width:51%;background:url('/background.jpg') 60% 48% / cover no-repeat;opacity:.62;mask-image:linear-gradient(to right,transparent,#000 28%);-webkit-mask-image:linear-gradient(to right,transparent,#000 28%);pointer-events:none}
+.hero:after{content:none}
 @media(max-width:580px){.hero:after{width:42%}.ambientBackdrop{background-position:58% center}}
 /* Frosted, light surfaces reveal a hint of the sunrise behind the text. */
 .ambientBackdrop:after{background:linear-gradient(180deg,rgba(249,251,240,.68),rgba(250,251,242,.74) 70%,rgba(248,250,239,.77))}
@@ -99,6 +99,22 @@ body{background:#eef1df;color:#273c2c}
 .installCard .primary{margin-top:3px;padding:9px 14px}
 .installCard .pin{padding:7px 12px;justify-content:center}
 .installCard .notice{font-size:12px}
+/* Light green background and footer controls */
+.ambientBackdrop:after{background:transparent}
+.hero{background:linear-gradient(115deg,#eef7df,#dceec7);border-color:#c9ddb5}
+.communityFooter{flex-direction:column;align-items:center;gap:5px;padding:6px 10px max(6px,env(safe-area-inset-bottom))}
+.footerActions,.footerCommunity{display:flex;align-items:center;justify-content:center;gap:8px}
+.footerActions .pill{padding:6px 11px;font-size:12px;background:#edf6df;border-color:#c6d9ae}
+.footerCommunity .footnav{padding:4px 10px;gap:2px}
+.main{padding-bottom:155px}
+@media(max-width:580px){
+ .footerActions{gap:3px;width:100%;justify-content:space-around}
+ .footerActions .pill{font-size:10px;padding:5px 6px;gap:3px;white-space:nowrap}
+ .footerActions .ico{width:12px;height:12px}
+ .footerCommunity{width:100%;gap:2px;justify-content:space-around}
+ .footerCommunity .footnav{min-width:0;flex:1;padding:4px 3px}
+ .main{padding-bottom:150px}
+}
 </style></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden">
 <symbol id="dawn" viewBox="0 0 24 24"><path d="M3 15h18M7 15a5 5 0 0 1 10 0M12 3v3M4 8l2 2m14-2-2 2M4 19q4-2 8 0t8 0"/></symbol><symbol id="leaf" viewBox="0 0 24 24"><path d="M20 3C10 3 4 7 4 14c0 4 3 6 7 6 7 0 10-8 9-17Z"/><path d="M3 22 15 10"/></symbol><symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H6V10"/><path d="M9 20v-7h6v7"/></symbol>
@@ -146,7 +162,7 @@ body{background:#eef1df;color:#273c2c}
 <button class="nav" data-view="reading" title="Reading room"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6c-3-3-7-3-10-2v14c4-1 7 0 10 3 3-3 6-4 10-3V4c-3-1-7-1-10 2Zm0 0v15"/></svg><span>Reading room</span></button>
 <div class="sidebottom"><button class="profile" id="profile"><div class="avatar" id="myAvatar">G</div><div class="details"><div class="name" id="myName">Guest profile</div><div class="small">Set up anonymous name</div></div></button></div>
 </aside><main class="main">
-<div class="top"><div class="crumb">Litsen &nbsp;/&nbsp; <b id="crumb">Community home</b></div><div style="display:flex;gap:8px;align-items:center"><button class="pill" id="natureBtn" aria-label="Nature sounds and motion"><svg class="ico"><use href="#leaf"/></svg> Nature sounds</button><button class="pill" id="installApp">Install app</button><button class="pill" id="joinTop">Join community</button><button class="pill" id="privacy"><svg class="ico"><use href="#shield"/></svg> Privacy guide</button></div></div>
+<div class="top"><div class="crumb">Litsen &nbsp;/&nbsp; <b id="crumb">Community home</b></div></div>
 <div id="homeView">
 <section class="hero"><div class="heroText"><div class="eyebrow">THE LITSEN COMMUNITY</div><h1>Someone is here<br>to listen.</h1><p>A space to share what’s on your mind and connect with a buddy, anonymously.</p></div>
 <svg class="art" viewBox="0 0 440 270" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -184,13 +200,13 @@ body{background:#eef1df;color:#273c2c}
 <div class="notice"><svg class="ico"><use href="#shield"/></svg> Be kind and respect boundaries. Litsen is peer support and does not replace professional care.</div>
 </div><div id="otherView" hidden></div>
 </main></div>
-<footer class="communityFooter" aria-label="Community navigation">
+<footer class="communityFooter" aria-label="Community navigation"><div class="footerActions" aria-label="Litsen tools"><button class="pill" id="natureBtn" aria-label="Nature sounds and motion"><svg class="ico"><use href="#leaf"/></svg> Nature sounds</button><button class="pill" id="installApp">Install app</button><button class="pill" id="joinTop">Join community</button><button class="pill" id="privacy"><svg class="ico"><use href="#shield"/></svg> Privacy guide</button></div><div class="footerCommunity">
 <button class="footnav" data-view="home"><svg class="ico"><use href="#home"/></svg><span>Community</span></button>
 <button class="footnav" data-view="requests"><svg class="ico"><use href="#users"/></svg><span>Requests</span></button>
 <button class="footnav" data-view="chats"><svg class="ico"><use href="#chat"/></svg><span>Chats</span></button>
 <button class="footnav" data-view="saved"><svg class="ico"><use href="#pin"/></svg><span>Pinned</span></button>
 <button class="footnav" data-view="reading"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6c-3-3-7-3-10-2v14c4-1 7 0 10 3 3-3 6-4 10-3V4c-3-1-7-1-10 2Zm0 0v15"/></svg><span>Reading</span></button>
-</footer>
+</div></footer>
 <div class="overlay" id="overlay" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalhead"><h2 id="modalTitle"></h2><button class="close" id="close" aria-label="Close">×</button></div><div id="modalBody"></div></div></div>
 <script src="app.js"></script></body></html>
 

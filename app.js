@@ -67,13 +67,15 @@ function render(){
  $('filters').innerHTML=['All',...topics].map(t=>'<button class="filter '+(filter===t?'selected':'')+'" data-filter="'+t+'">'+t+'</button>').join('');
  $('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});
  let shown=all.filter(p=>filter==='All'||p.topic===filter);$('cards').innerHTML=shown.length?shown.map(card).join(''):'<div class="empty">No posts in this topic yet.</div>';
- document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+ document.querySelectorAll('.nav,.footnav').forEach(b=>b.classList.toggle('active',b.dataset.view===(view==='reader'?'reading':view)));
  $('homeView').hidden=view!=='home';$('otherView').hidden=view==='home';
  if(view!=='home')renderOther();bind();
 }
-function navigate(v){view=v;$('crumb').textContent={home:'Community home',requests:'Buddy requests',chats:'Conversations',saved:'Pinned posts'}[v];render();window.scrollTo(0,0)}
-document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>navigate(b.dataset.view));
+function navigate(v){view=v;$('crumb').textContent={home:'Community home',requests:'Buddy requests',chats:'Conversations',saved:'Pinned posts',reading:'Reading room'}[v];render();window.scrollTo(0,0)}
+document.querySelectorAll('.nav,.footnav').forEach(b=>b.onclick=()=>{history.replaceState(null,'',location.pathname+location.search);navigate(b.dataset.view)});
 function renderOther(){
+ if(view==='reader'){renderReader();return}
+ if(view==='reading'){renderReading();return}
  let title={requests:'Buddy requests',chats:'Conversations',saved:'Pinned posts'}[view], content='';
  if(view==='saved'){let a=posts().filter(p=>pins.includes(p.id));content=a.map(card).join('')}
  else if(view==='requests'){
@@ -143,6 +145,57 @@ $('installApp').onclick=safe(async()=>{
 if(live&&'serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 let ambientCtx=null, riverGain=null, birdGain=null, riverSource=null, birdTimer=null;
 let riverOn=false,birdsOn=false,volume=0.35,motionOn=true;
+const readingItems=[
+ {title:'Overcome loneliness through alchemy of love',source:'Speaking Tree',type:'Article',topic:'Loneliness',url:'https://timesofindia.indiatimes.com/toi-blogs/from-toi-print/overcome-loneliness-through-alchemy-of-love/articleshow/133416493.cms',note:'Sant Rajinder Singh reflects on loneliness and connection.'},
+ {title:'Solitude Facilitates Self-realisation',source:'Speaking Tree',type:'Article',topic:'Loneliness',url:'https://timesofindia.indiatimes.com/edit-page/the-speaking-tree-solitude-facilitates-self-realisation/articleshow/992972.cms',note:'Janki Chopra explores time alone and reflection.'},
+ {title:'De-stress: Meditation offers life’s panorama',source:'Speaking Tree',type:'Article',topic:'Stress',url:'https://timesofindia.indiatimes.com/toi-blogs/from-toi-print/de-stress-meditation-offers-lifes-panorama/articleshow/136512107.cms',note:'A spiritual perspective on everyday pressures from Sant Rajinder Singh.'},
+ {title:'Ways to Overcome Stress & Strain',source:'Speaking Tree',type:'Article',topic:'Anxiety',url:'https://timesofindia.indiatimes.com/edit-page/speaking-treebrways-to-overcome-stress-strain/articleshow/34492054.cms',note:'A reflection on mental strain and meditation.'},
+ {title:'A Fervent Plea for Compassion & Love',source:'Speaking Tree',type:'Article',topic:'Relationships',url:'https://timesofindia.indiatimes.com/edit-page/speaking-treebra-fervent-plea-for-compassion-love/articleshow/204029.cms',note:'A reflection on compassion in how we relate to others.'},
+ {title:'Wings of Meditation: Freedom and Love',source:'Osho World',type:'Article',topic:'Relationships',url:'https://oshoworld.com/wings-of-meditation-freedom-and-love',note:'An Osho discourse excerpt on love, freedom and solitude.'},
+ {title:'The Secret 06',source:'Osho World',type:'Article',topic:'Loneliness',url:'https://oshoworld.com/the-secret-06',note:'A discourse excerpt exploring the experience of being alone.'},
+ {title:'Courage: The Joy of Living Dangerously',source:'Osho World',type:'Book listing',topic:'Anxiety',url:'https://oshoworld.com/courage-the-joy-of-living-dangerously',note:'A book listing on fear and courage. Check the publisher for available formats.'},
+ {title:'Meditation: The First and Last Freedom',source:'Osho World',type:'Book listing',topic:'Stress',url:'https://oshoworld.com/meditation-the-first-and-last-freedom',note:'A guide to meditation practices. Check the publisher for available formats.'},
+ {title:'The Fish in the Sea Is Not Thirsty',source:'Osho World',type:'Book PDF',topic:'Relationships',url:'https://oshoworld.com/uploads/pdf/034_The_Fish_in_the_Sea_is_Not_Thirsty.pdf',note:'A publisher-hosted discourse collection on love and relationships.'},
+ {title:'The Discipline of Transcendence, Vol. 1',source:'Osho World',type:'Book PDF',topic:'Loneliness',url:'https://oshoworld.com/uploads/pdf/025_The_Discipline_of_Transcendence_Vol_1.pdf',note:'A publisher-hosted collection of spiritual discourses.'},
+ {title:'Be Realistic',source:'Osho World',type:'Book PDF',topic:'Anxiety',url:'https://oshoworld.com/uploads/pdf/184_Be_Realistic.pdf',note:'A publisher-hosted book exploring uncertainty and inner life.'}
+];
+let readingTopic='All',readingType='All',readingSource='All';
+function renderReading(){
+ const options=(values,current,attr)=>values.map(v=>'<button class="filter '+(v===current?'selected':'')+'" '+attr+'="'+esc(v)+'">'+esc(v)+'</button>').join('');
+ const list=readingItems.filter(r=>(readingTopic==='All'||r.topic===readingTopic)&&(readingType==='All'||(readingType==='Books'?r.type!=='Article':r.type==='Article'))&&(readingSource==='All'||r.source===readingSource));
+ $('otherView').innerHTML='<div class="sectionHead"><div><h2>Reading room</h2><div class="sub">Thoughtful reading on the topics we share.</div></div><span class="count">'+list.length+' resources</span></div>'+
+ '<div class="filters" aria-label="Topics">'+options(['All',...topics.slice(0,4)],readingTopic,'data-rt')+'</div>'+
+ '<div class="filters" aria-label="Format">'+options(['All','Articles','Books'],readingType,'data-rf')+options(['All sources','Speaking Tree','Osho World'],readingSource==='All'?'All sources':readingSource,'data-rs')+'</div>'+
+ (list.length?'<div class="grid">'+list.map(r=>'<article class="card"><div class="cardtop"><div class="name">'+esc(r.source)+'</div><span class="topic">'+esc(r.type)+'</span></div><h3>'+esc(r.title)+'</h3><p>'+esc(r.note)+'</p><div class="cardfoot"><span class="small">'+esc(r.topic)+'</span><button class="pin" data-read="'+readingItems.indexOf(r)+'">Open reader</button></div></article>').join('')+'</div>':'<div class="empty">No resources match these filters.</div>')+
+ '<div class="notice">Links open the publisher’s site. These spiritual perspectives are offered for reflection and do not replace professional care.</div>';
+ [['data-rt',v=>readingTopic=v],['data-rf',v=>readingType=v],['data-rs',v=>readingSource=v==='All sources'?'All':v]].forEach(([attr,set])=>{
+  $('otherView').querySelectorAll('['+attr+']').forEach(b=>b.onclick=()=>{set(b.getAttribute(attr));renderReading()});
+ });
+ $('otherView').querySelectorAll('[data-read]').forEach(b=>b.onclick=()=>openReader(Number(b.dataset.read)));
+}
+let readerIndex=0;
+function openReader(i,changeUrl=true){
+ if(!Number.isInteger(i)||!readingItems[i])return;
+ readerIndex=i;view='reader';$('crumb').textContent='Reading room';
+ if(changeUrl)history.pushState(null,'','#read/'+i);
+ render();window.scrollTo(0,0);
+}
+function renderReader(){
+ let r=readingItems[readerIndex];if(!r)return;
+ $('otherView').innerHTML='<div class="sectionHead"><div><h2>'+esc(r.title)+'</h2><div class="sub">'+esc(r.source)+' · '+esc(r.type)+'</div></div></div>'+
+ '<div class="readerActions"><button class="pin" id="backReading">← Reading room</button><button class="pin" id="copyReading">Copy app link</button><a class="pin" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">Open publisher ↗</a></div>'+
+ '<p class="small" style="margin-bottom:10px">The publisher supplies this content. If the reader is blank, use Open publisher.</p>'+
+ '<iframe class="readerFrame" title="'+esc(r.title)+'" src="'+esc(r.url)+'" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+ $('backReading').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);navigate('reading')};
+ $('copyReading').onclick=safe(async()=>{await navigator.clipboard.writeText(location.href);toast('Litsen reader link copied')});
+}
+function readRoute(){
+ let match=location.hash.match(/^#read\/(\d+)$/);
+ if(match&&readingItems[Number(match[1])])openReader(Number(match[1]),false);
+ else if(view==='reader')navigate('reading');
+}
+window.addEventListener('popstate',readRoute);
+window.addEventListener('hashchange',readRoute);
 try{motionOn=localStorage.getItem('litsen-motion')!=='off'}catch{}
 function applyMotion(){document.body.classList.toggle('motion-off',!motionOn)}
 applyMotion();
@@ -206,6 +259,6 @@ $('natureBtn').onclick=()=>{
  $('soundVolume').oninput=e=>{volume=Number(e.target.value)/100;updateAmbient()};
  $('motionToggle').onchange=e=>{motionOn=e.target.checked;localStorage.setItem('litsen-motion',motionOn?'on':'off');applyMotion()};
 };
-render();poll();setInterval(poll,1500);
+render();readRoute();poll();setInterval(poll,1500);
 
 

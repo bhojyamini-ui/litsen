@@ -41,6 +41,14 @@ body{background:#f5f4ec;color:#293b32}
 .soundrow input[type=checkbox]{width:20px;height:20px;accent-color:#48654e}
 .soundrow input[type=range]{width:110px;accent-color:#48654e}
 .pill.selected{background:#dcebd4;color:#35583c;border-color:#b5c9ad}
+.communityFooter{position:fixed;bottom:0;left:238px;right:0;z-index:3;display:flex;justify-content:center;gap:8px;background:#fcfcf6;border-top:1px solid #dce3d3;padding:8px 12px max(8px,env(safe-area-inset-bottom));box-shadow:0 -3px 18px #344b3210}
+.footnav{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:80px;border:0;background:transparent;color:#5c7061;padding:6px 12px;border-radius:12px;font-size:11px;font-weight:650}
+.footnav.active{background:#e3eadb;color:#365641}.footnav .ico{width:19px;height:19px}
+.main{padding-bottom:140px}
+.readerFrame{width:100%;height:68vh;border:1px solid #dce3d3;border-radius:16px;background:#fff}
+.readerActions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+@media(max-width:850px){.communityFooter{left:72px}}
+@media(max-width:580px){.communityFooter{left:0;gap:2px;justify-content:space-around;padding-left:4px;padding-right:4px}.footnav{min-width:0;flex:1;padding:6px 3px}.side .nav{display:none}.main{padding-bottom:125px}}
 .top>div:last-child{flex-wrap:wrap;justify-content:flex-end}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 @media(max-width:850px){.heroText{width:56%;padding:23px}.art{width:47%}}
@@ -63,6 +71,7 @@ body{background:#f5f4ec;color:#293b32}
 <button class="nav" data-view="requests" title="Buddy requests"><svg class="ico"><use href="#users"/></svg><span>Buddy requests</span></button>
 <button class="nav" data-view="chats" title="Conversations"><svg class="ico"><use href="#chat"/></svg><span>Conversations</span></button>
 <button class="nav" data-view="saved" title="Pinned posts"><svg class="ico"><use href="#pin"/></svg><span>Pinned posts</span></button>
+<button class="nav" data-view="reading" title="Reading room"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6c-3-3-7-3-10-2v14c4-1 7 0 10 3 3-3 6-4 10-3V4c-3-1-7-1-10 2Zm0 0v15"/></svg><span>Reading room</span></button>
 <div class="sidebottom"><button class="profile" id="profile"><div class="avatar" id="myAvatar">G</div><div class="details"><div class="name" id="myName">Guest profile</div><div class="small">Set up anonymous name</div></div></button></div>
 </aside><main class="main">
 <div class="top"><div class="crumb">Litsen &nbsp;/&nbsp; <b id="crumb">Community home</b></div><div style="display:flex;gap:8px;align-items:center"><button class="pill" id="natureBtn" aria-label="Nature sounds and motion"><svg class="ico"><use href="#leaf"/></svg> Nature sounds</button><button class="pill" id="installApp">Install app</button><button class="pill" id="joinTop">Join community</button><button class="pill" id="privacy"><svg class="ico"><use href="#shield"/></svg> Privacy guide</button></div></div>
@@ -103,6 +112,13 @@ body{background:#f5f4ec;color:#293b32}
 <div class="notice"><svg class="ico"><use href="#shield"/></svg> Be kind and respect boundaries. Litsen is peer support and does not replace professional care.</div>
 </div><div id="otherView" hidden></div>
 </main></div>
+<footer class="communityFooter" aria-label="Community navigation">
+<button class="footnav" data-view="home"><svg class="ico"><use href="#home"/></svg><span>Community</span></button>
+<button class="footnav" data-view="requests"><svg class="ico"><use href="#users"/></svg><span>Requests</span></button>
+<button class="footnav" data-view="chats"><svg class="ico"><use href="#chat"/></svg><span>Chats</span></button>
+<button class="footnav" data-view="saved"><svg class="ico"><use href="#pin"/></svg><span>Pinned</span></button>
+<button class="footnav" data-view="reading"><svg class="ico" viewBox="0 0 24 24"><path d="M12 6c-3-3-7-3-10-2v14c4-1 7 0 10 3 3-3 6-4 10-3V4c-3-1-7-1-10 2Zm0 0v15"/></svg><span>Reading</span></button>
+</footer>
 <div class="overlay" id="overlay" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalhead"><h2 id="modalTitle"></h2><button class="close" id="close" aria-label="Close">×</button></div><div id="modalBody"></div></div></div>
 <script src="app.js"></script></body></html>
 

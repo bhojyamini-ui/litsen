@@ -1,4 +1,4 @@
-const CACHE = 'litsen-shell-v28';
+const CACHE = 'litsen-shell-v29';
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache =>
     cache.addAll(['/', '/app.js', '/manifest.webmanifest?v=23',  '/litsen-mint-192.png', '/litsen-mint-512.png', '/litsen-mint-maskable.png', '/litsen-mint-touch.png'])

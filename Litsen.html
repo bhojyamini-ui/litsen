@@ -193,6 +193,10 @@ button,.pill,.filter,.pin,.primary,.action,.close,.nav,.footnav,
 }
 button:hover{background:#fff;border-color:#a9cbb2}
 .action{border-color:#dcece0}
+.footerActions[hidden]{display:none!important}
+.communityFooter{gap:0}
+.main{padding-bottom:100px}
+@media(max-width:580px){.main{padding-bottom:90px}}
 </style></head><body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden">
 <symbol id="dawn" viewBox="0 0 24 24"><path d="M3 15h18M7 15a5 5 0 0 1 10 0M12 3v3M4 8l2 2m14-2-2 2M4 19q4-2 8 0t8 0"/></symbol><symbol id="leaf" viewBox="0 0 24 24"><path d="M20 3C10 3 4 7 4 14c0 4 3 6 7 6 7 0 10-8 9-17Z"/><path d="M3 22 15 10"/></symbol><symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H6V10"/><path d="M9 20v-7h6v7"/></symbol>
@@ -283,7 +287,7 @@ button:hover{background:#fff;border-color:#a9cbb2}
 <div class="notice"><svg class="ico"><use href="#shield"/></svg> Be kind and respect boundaries. Litsen is peer support and does not replace professional care.</div>
 </div><div id="otherView" hidden></div>
 </main></div>
-<footer class="communityFooter" aria-label="Community navigation"><div class="footerActions" aria-label="Litsen tools"><button class="pill" id="natureBtn" aria-label="Nature sounds and motion"><svg class="ico"><use href="#leaf"/></svg> Nature sounds</button><button class="pill" id="installApp">Install app</button><button class="pill" id="joinTop">Join community</button><button class="pill" id="privacy"><svg class="ico"><use href="#shield"/></svg> Privacy guide</button></div><div class="footerCommunity">
+<footer class="communityFooter" aria-label="Community navigation"><div class="footerActions" aria-label="Litsen tools" hidden><button class="pill" id="natureBtn" aria-label="Nature sounds and motion"><svg class="ico"><use href="#leaf"/></svg> Nature sounds</button><button class="pill" id="installApp">Install app</button><button class="pill" id="joinTop">Join community</button><button class="pill" id="privacy"><svg class="ico"><use href="#shield"/></svg> Privacy guide</button></div><div class="footerCommunity">
 <button class="footnav" data-view="home"><svg class="ico"><use href="#home"/></svg><span>Community</span></button>
 <button class="footnav" data-view="requests"><svg class="ico"><use href="#users"/></svg><span>Requests</span></button>
 <button class="footnav" data-view="chats"><svg class="ico"><use href="#chat"/></svg><span>Chats</span></button>

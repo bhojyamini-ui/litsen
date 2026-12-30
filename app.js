@@ -213,7 +213,7 @@ function openInstall(changeUrl=true){
 }
 function renderInstall(){
  $('otherView').innerHTML='<section class="installCard" aria-label="Install Litsen">'+
- '<img src="/litsen-hands-192.png" alt="Litsen" width="112" height="112">'+
+ '<img src="/litsen-mint-192.png" alt="Litsen" width="112" height="112">'+
  '<button class="primary" id="installNow">Install app</button></section>';
  $('installNow').onclick=()=> $('installApp').click();
 }

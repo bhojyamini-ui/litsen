@@ -1,7 +1,7 @@
-const CACHE = 'litsen-shell-v22';
+const CACHE = 'litsen-shell-v23';
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache =>
-    cache.addAll(['/', '/app.js', '/manifest.webmanifest?v=22',  '/litsen-hands-192.png', '/litsen-hands-512.png', '/litsen-hands-maskable.png', '/litsen-hands-touch.png'])
+    cache.addAll(['/', '/app.js', '/manifest.webmanifest?v=23',  '/litsen-mint-192.png', '/litsen-mint-512.png', '/litsen-mint-maskable.png', '/litsen-mint-touch.png'])
   ).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
@@ -12,7 +12,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== self.location.origin ||
-      !['/', '/app.js', '/manifest.webmanifest',  '/litsen-hands-192.png', '/litsen-hands-512.png', '/litsen-hands-maskable.png', '/litsen-hands-touch.png'].includes(url.pathname)) return;
+      !['/', '/app.js', '/manifest.webmanifest',  '/litsen-mint-192.png', '/litsen-mint-512.png', '/litsen-mint-maskable.png', '/litsen-mint-touch.png'].includes(url.pathname)) return;
   event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
 });
 

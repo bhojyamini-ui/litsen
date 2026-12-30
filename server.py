@@ -29,7 +29,11 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        static = {"/background.jpg": ("background.jpg", "image/jpeg"),
+        static = {"/litsen-hands-192.png": ("icon-192.png", "image/png"),
+                  "/litsen-hands-512.png": ("icon-512.png", "image/png"),
+                  "/litsen-hands-touch.png": ("apple-touch-icon.png", "image/png"),
+                  "/litsen-hands-maskable.png": ("litsen-hands-maskable.png", "image/png"),
+                  "/background.jpg": ("background.jpg", "image/jpeg"),
                   "/sun.jpg": ("sun.jpg", "image/jpeg"),
                   "/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json"),
                   "/sw.js": ("sw.js", "text/javascript; charset=utf-8"),
